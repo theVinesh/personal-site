@@ -30,9 +30,9 @@ jobs:
       matrix:
         include:
           - page: home
-            path: https://www.thevinesh.com/
+            path: https://thevinesh.com/
           - page: resume
-            path: https://www.thevinesh.com/pages/resume/
+            path: https://thevinesh.com/resume/
     steps:
       - name: Run Lighthouse
         run: |
