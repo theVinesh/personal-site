@@ -161,6 +161,7 @@ function initRoleRotator() {
   var articleEl = document.getElementById('role-article');
 
   if (!rotator) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var roles = [
     { word: 'Builder', article: 'a' },

@@ -1,8 +1,9 @@
 ---
 title: 'Vinesh Raju Radhakrishnan'
+url: '/resume/'
 aliases:
-  - /resume
-  - /cv
+  - /pages/resume/
+  - /cv/
 ---
 
 📍 Dublin, Ireland | 📞 +353 892338410 | ✉️ hire@thevinesh.dev | 👨🏻‍💻 [theVinesh.com](https://theVinesh.com)

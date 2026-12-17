@@ -11,12 +11,26 @@
 {{ end }}
 
 {{ $socialImage := "" }}
-{{ with .Params.image }}
+{{ with .Params.shareImage }}
   {{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}
     {{ $socialImage = . }}
   {{ else }}
     {{ with $.Resources.Get . }}
       {{ $socialImage = .Permalink }}
+    {{ else }}
+      {{ $socialImage = . | absURL }}
+    {{ end }}
+  {{ end }}
+{{ else }}
+  {{ with .Params.image }}
+    {{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}
+      {{ $socialImage = . }}
+    {{ else }}
+      {{ with $.Resources.Get . }}
+        {{ $socialImage = .Permalink }}
+      {{ else }}
+        {{ $socialImage = . | absURL }}
+      {{ end }}
     {{ end }}
   {{ end }}
 {{ end }}

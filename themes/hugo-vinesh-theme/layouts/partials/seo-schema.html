@@ -1,40 +1,88 @@
 {{ $authorName := .Site.Data.author.name }}
-{{ $github := "" }}
-{{ $linkedin := "" }}
-{{ range .Site.Data.social.links }}
-  {{ if eq .name "github" }}{{ $github = .url }}{{ end }}
-  {{ if eq .name "linkedin" }}{{ $linkedin = .url }}{{ end }}
-{{ end }}
 {{ $base := .Site.BaseURL }}
+{{ $sameAs := slice }}
+{{ range .Site.Data.social.links }}
+  {{ with .url }}
+    {{ $sameAs = $sameAs | append . }}
+  {{ end }}
+{{ end }}
+
+{{ $person := dict
+  "@type" "Person"
+  "@id" (printf "%s#person" $base)
+  "name" $authorName
+  "description" "Vinesh Raju is a senior software engineer in Dublin. He builds Android apps, Kotlin Multiplatform software, and writes about AI agents, vibe coding, and running software on absurdly small machines."
+  "url" $base
+  "jobTitle" "Senior Software Engineer"
+  "sameAs" $sameAs
+}}
+
+{{ $website := dict
+  "@type" "WebSite"
+  "@id" (printf "%s#website" $base)
+  "url" $base
+  "name" .Site.Title
+}}
+
+{{ $graph := slice $person $website }}
+
+{{ if and .IsPage (eq .Section "posts") }}
+  {{ $articleImage := "" }}
+  {{ with .Params.shareImage }}
+    {{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}
+      {{ $articleImage = . }}
+    {{ else }}
+      {{ with $.Resources.Get . }}
+        {{ $articleImage = .Permalink }}
+      {{ else }}
+        {{ $articleImage = . | absURL }}
+      {{ end }}
+    {{ end }}
+  {{ else }}
+    {{ with .Params.image }}
+      {{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}
+        {{ $articleImage = . }}
+      {{ else }}
+        {{ with $.Resources.Get . }}
+          {{ $articleImage = .Permalink }}
+        {{ else }}
+          {{ $articleImage = . | absURL }}
+        {{ end }}
+      {{ end }}
+    {{ else }}
+      {{ with .Site.Params.defaultShareImage }}
+        {{ if or (hasPrefix . "http://") (hasPrefix . "https://") }}
+          {{ $articleImage = . }}
+        {{ else }}
+          {{ $articleImage = . | absURL }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+
+  {{ $articleDescription := .Params.description | default (.Summary | plainify | replaceRE "[[:space:]]+" " " | replaceRE "^[[:space:]]+|[[:space:]]+$" "" | truncate 160) }}
+
+  {{ $article := dict
+    "@type" "Article"
+    "@id" (printf "%s#article" .Permalink)
+    "headline" .Title
+    "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
+    "author" (dict "@id" (printf "%s#person" $base))
+    "publisher" (dict "@id" (printf "%s#person" $base))
+    "mainEntityOfPage" .Permalink
+  }}
+  {{ if or (isset .Params "lastmod") (gt .Lastmod.Unix .Date.Unix) }}
+    {{ $article = merge $article (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}
+  {{ end }}
+  {{ if $articleImage }}
+    {{ $article = merge $article (dict "image" $articleImage) }}
+  {{ end }}
+  {{ if $articleDescription }}
+    {{ $article = merge $article (dict "description" $articleDescription) }}
+  {{ end }}
+  {{ $graph = $graph | append $article }}
+{{ end }}
+
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "{{ $base }}#person",
-      "name": "{{ $authorName }}",
-      "description": "Vinesh Raju is a senior software engineer in Dublin. He builds Android apps, Kotlin Multiplatform software, and writes about AI agents, vibe coding, and running software on absurdly small machines.",
-      "url": "{{ $base }}",
-      "jobTitle": "Senior Software Engineer",
-      "sameAs": ["{{ $github }}", "{{ $linkedin }}"]
-    },
-    {
-      "@type": "WebSite",
-      "@id": "{{ $base }}#website",
-      "url": "{{ $base }}",
-      "name": "{{ .Site.Title }}"
-    }{{ if and .IsPage (eq .Section "posts") .Params.image }},
-    {
-      "@type": "Article",
-      "@id": "{{ .Permalink }}#article",
-      "headline": {{ .Title | jsonify }},
-      "datePublished": {{ .Date.Format "2006-01-02" | jsonify }},
-      "image": "{{ .Permalink }}{{ .Params.image }}",
-      "author": { "@id": "{{ $base }}#person" },
-      "publisher": { "@id": "{{ $base }}#person" },
-      "mainEntityOfPage": "{{ .Permalink }}"
-    }{{ end }}
-  ]
-}
+{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}
 </script>

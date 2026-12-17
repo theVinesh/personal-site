@@ -12,7 +12,15 @@
     {{ if .Params.image }}
     {{ $image := .Resources.Get .Params.image }}
     {{ if $image }}
-    <img alt="{{.Params.imageAltAttribute | default " Article hero image"}}" src="{{ $image.RelPermalink }}" />
+      {{ $hero := $image }}
+      {{ if in (slice "jpeg" "png" "webp") $image.MediaType.SubType }}
+        {{ if gt $image.Width 1200 }}
+          {{ $hero = $image.Resize "1200x webp q85" }}
+        {{ else if ne $image.MediaType.SubType "webp" }}
+          {{ $hero = $image.Process "webp q85" }}
+        {{ end }}
+      {{ end }}
+      <img alt="{{ .Params.imageAltAttribute | default "Article hero image" }}" src="{{ $hero.RelPermalink }}"{{ if and $hero.Width $hero.Height }} width="{{ $hero.Width }}" height="{{ $hero.Height }}"{{ end }} decoding="async" fetchpriority="high" />
     {{ end }}
     {{ end }}
   </div>
