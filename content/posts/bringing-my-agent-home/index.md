@@ -1,6 +1,8 @@
 ---
 title: "Bringing my agent home"
 description: "Moving ntran from a free Oracle Cloud VM to an old 2008 Dell tower, and finally onto a quiet €125 Intel NUC running Proxmox."
+image: "header.jpg"
+imageAltAttribute: "A tiny matte-gray robot figurine sitting on top of a compact black mini PC next to a Wi-Fi router on a sunlit wooden shelf"
 tags:
     - ai
     - agents
