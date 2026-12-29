@@ -1,8 +1,8 @@
 ---
 title: "Ditching My Doorbell Subscription for a Local AI Pipeline"
 description: "Building a mostly local doorbell monitoring pipeline with instant snapshots, plain-language captions, and video clips — eliminating two-thirds of noisy alerts without a monthly fee."
-image: "telegram-caption.png"
-imageAltAttribute: "Night-vision doorbell snapshot sent to a chat app with an edited caption reading 'Front Door : Man with package on porch at night at 20:32:31'"
+image: "header.jpg"
+imageAltAttribute: "Illustration of a compact black mini PC with a glowing amber LED on a wooden windowsill overlooking a brick front porch with a video doorbell, warm porch lantern, and a cardboard parcel on the welcome mat"
 tags:
     - ai
     - homelab
