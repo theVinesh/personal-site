@@ -1,0 +1,20 @@
+{{- $src := .Destination -}}
+{{- $alt := .Text | plainify -}}
+{{- $title := .Title -}}
+{{- $img := "" -}}
+{{- if and $src (not (or (hasPrefix $src "http://") (hasPrefix $src "https://") (hasPrefix $src "/"))) -}}
+  {{- $img = .Page.Resources.Get $src -}}
+{{- end -}}
+{{- if $img -}}
+  {{- $out := $img -}}
+  {{- if in (slice "jpeg" "png" "webp") $img.MediaType.SubType -}}
+    {{- if gt $img.Width 1200 -}}
+      {{- $out = $img.Resize "1200x webp q85" -}}
+    {{- else if ne $img.MediaType.SubType "webp" -}}
+      {{- $out = $img.Process "webp q85" -}}
+    {{- end -}}
+  {{- end -}}
+  <img src="{{ $out.RelPermalink }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }}{{ if and $out.Width $out.Height }} width="{{ $out.Width }}" height="{{ $out.Height }}"{{ end }} loading="lazy" decoding="async" />
+{{- else -}}
+  <img src="{{ $src | safeURL }}" alt="{{ $alt }}"{{ with $title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async" />
+{{- end -}}

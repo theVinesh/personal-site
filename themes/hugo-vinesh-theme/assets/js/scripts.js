@@ -3,11 +3,27 @@ var menuTrigger = document.querySelector('#toggle-menu-main-mobile');
 var menuContainer = document.querySelector('#menu-main-mobile');
 var hamburgerIcon = document.querySelector('.hamburger');
 
-if (menuTrigger !== null) {
-  menuTrigger.addEventListener('click', function(e) {
-    menuContainer.classList.toggle('open');
-    hamburgerIcon.classList.toggle('is-active');
-    body.classList.toggle('lock-scroll');
+if (menuTrigger !== null && menuContainer !== null) {
+  function setMobileMenuOpen(isOpen) {
+    menuContainer.classList.toggle('open', isOpen);
+    if (hamburgerIcon !== null) {
+      hamburgerIcon.classList.toggle('is-active', isOpen);
+      hamburgerIcon.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+    body.classList.toggle('lock-scroll', isOpen);
+  }
+
+  menuTrigger.addEventListener('click', function() {
+    setMobileMenuOpen(!menuContainer.classList.contains('open'));
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && menuContainer.classList.contains('open')) {
+      setMobileMenuOpen(false);
+      if (hamburgerIcon !== null) {
+        hamburgerIcon.focus();
+      }
+    }
   });
 }
 

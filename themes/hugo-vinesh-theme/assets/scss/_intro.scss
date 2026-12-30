@@ -52,11 +52,13 @@
       gap: 0;
     }
     .post-date,
-    .post-updated {
+    .post-updated,
+    .post-reading-time {
       display: inline-block;
       color: var(--color-tx-muted);
     }
-    .post-updated {
+    .post-updated,
+    .post-reading-time {
       @include breakpoint('small') {
         margin-left: 10px;
         &::before {

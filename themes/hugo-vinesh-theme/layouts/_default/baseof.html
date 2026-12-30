@@ -111,10 +111,11 @@
 {{ if eq .Site.Params.addFrame true }}{{ $themeStyle = $themeStyle | append "frame" }}{{ end }}
 
 <body class='page{{ delimit $themeStyle " " }} {{ block "body_classes" . }}{{ end }}'>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   {{ partial "menu-main-mobile.html" . }}
   <div id="wrapper" class="wrapper">
     {{ partial "header.html" . }}
-    <main>
+    <main id="main-content">
       {{ block "main" . }}
       {{ end }}
     </main>
@@ -137,6 +138,5 @@
   {{ partial "google-analytics.html" . }}
   {{ partial "plausible-analytics.html" . }}
   {{ partial "extend-footer.html" . }}
-  <div class="word-wall noprint" text="{{.Summary | plainify | safeHTML}}"></div>
 </body>
 </html>

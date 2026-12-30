@@ -7,6 +7,7 @@
     <div class="post-dates">
       <span class="post-date">{{ dateFormat "January 2, 2006" .Date }}</span>
       {{ if and (isset .Params "lastmod") (gt .Lastmod.Unix .Date.Unix) }}<span class="post-updated">Last updated {{ dateFormat "January 2, 2006" .Lastmod }}</span>{{ end }}
+      <span class="post-reading-time">{{ .ReadingTime }} min read</span>
     </div>
     <h1>{{ .Title }}{{ if .Site.Params.addDot }}<span class="dot">.</span>{{ end }}</h1>
     {{ if .Params.image }}
@@ -26,6 +27,24 @@
   </div>
   <div class="content">
     {{ .Content }}
+    {{ if or .PrevInSection .NextInSection }}
+    <nav class="post-nav" aria-label="Post navigation">
+      {{ with .PrevInSection }}
+      <a class="post-nav-link post-nav-prev" href="{{ .RelPermalink }}" rel="prev">
+        <span class="post-nav-label">← Previous</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{ else }}
+      <span class="post-nav-spacer" aria-hidden="true"></span>
+      {{ end }}
+      {{ with .NextInSection }}
+      <a class="post-nav-link post-nav-next" href="{{ .RelPermalink }}" rel="next">
+        <span class="post-nav-label">Next →</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{ end }}
+    </nav>
+    {{ end }}
     <p class="post-rss"><a href="{{ "posts/index.xml" | absURL }}">Follow with RSS</a></p>
   </div>
 </div>
