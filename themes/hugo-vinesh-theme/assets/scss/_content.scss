@@ -99,19 +99,17 @@ ul {
   ul,
   ol {
     margin-left: 0;
+    padding-left: 1.4em;
     margin-top: 10px;
     margin-bottom: 20px;
     li {
       font-size: 18px;
-      line-height: 20px;
+      line-height: 1.6;
       margin-bottom: 10px;
       margin-left: 0;
-      @include breakpoint('small') {
-        margin-left: 20px;
-      }
     }
     @include breakpoint('small') {
-      margin-left: 20px;
+      padding-left: 1.6em;
     }
   }
   a {
